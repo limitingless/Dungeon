@@ -1,0 +1,304 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: #76c6dd;
+  color: white;
+}
+
+canvas {
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: #e6b94e;
+  color: #302719;
+  font-weight: 900;
+  transition: .15s;
+}
+
+button:hover {
+  background: #ffe18b;
+  transform: scale(1.03);
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #102e3deF, #102e3d99);
+}
+
+.menu-card {
+  width: min(90%, 480px);
+  padding: 40px 30px;
+  text-align: center;
+  border: 1px solid #ffffff55;
+  border-radius: 20px;
+  background: #183e49ee;
+  box-shadow: 0 15px 60px #0008;
+}
+
+.logo {
+  color: #a6d77d;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.menu-card h1 {
+  font-size: clamp(30px, 7vw, 46px);
+  margin: 16px 0 5px;
+  text-shadow: 0 4px 8px #0008;
+}
+
+.menu-card p {
+  color: #d4e9df;
+}
+
+.menu-info {
+  margin: 25px 0;
+  padding: 15px;
+  line-height: 1.8;
+  border-radius: 10px;
+  background: #ffffff12;
+}
+
+#startButton {
+  width: 100%;
+  padding: 17px;
+  font-size: 18px;
+}
+
+.small {
+  font-size: 11px;
+  color: #b8cecb;
+  margin-top: 14px;
+}
+
+#loadingText {
+  font-size: 12px;
+  color: #b8d7c5;
+  margin-top: 12px;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  text-shadow: 0 2px 4px #000b;
+}
+
+.glass {
+  background: #142d35d9;
+  border: 1px solid #ffffff32;
+  border-radius: 12px;
+  padding: 14px;
+  backdrop-filter: blur(8px);
+}
+
+.top-left {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 205px;
+}
+
+.player-name {
+  font-size: 15px;
+  font-weight: 900;
+  color: #a9df9a;
+  margin-bottom: 15px;
+}
+
+.stat-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.bar {
+  height: 9px;
+  background: #0008;
+  border-radius: 10px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 100%;
+  transition: width .2s;
+}
+
+.health {
+  background: #ef6262;
+}
+
+.hunger {
+  background: #f4c44d;
+}
+
+.top-right {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  min-width: 160px;
+  line-height: 1.9;
+  font-size: 13px;
+}
+
+.inventory-title {
+  color: #ffe092;
+  font-weight: 900;
+  margin-bottom: 7px;
+}
+
+.top-right b {
+  float: right;
+}
+
+#crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 20px;
+  opacity: .8;
+}
+
+#bottom-ui {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: min(95%, 700px);
+}
+
+#target {
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #ffe6a4;
+}
+
+#message {
+  color: #ffe092;
+  font-weight: bold;
+  min-height: 23px;
+  margin-bottom: 5px;
+}
+
+.controls {
+  display: inline-block;
+  background: #142d35d9;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.right-buttons {
+  position: absolute;
+  right: 15px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  pointer-events: auto;
+}
+
+#craftPanel {
+  pointer-events: auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: min(90%, 340px);
+  text-shadow: none;
+  box-shadow: 0 15px 40px #0008;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ffe092;
+}
+
+.panel-heading button {
+  padding: 6px 10px;
+}
+
+.recipe {
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.cost {
+  font-size: 12px;
+  color: #c5d4ce;
+}
+
+#craftPanel > button {
+  width: 100%;
+}
+
+#craftPanel hr {
+  border-color: #ffffff25;
+  margin: 20px 0;
+}
+
+#seedDisplay {
+  position: absolute;
+  left: 15px;
+  bottom: 15px;
+  font-size: 10px;
+  color: #ffffffa0;
+}
+
+#error {
+  display: none;
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  background: #172a35;
+  color: white;
+  padding: 30px;
+  white-space: pre-wrap;
+  overflow: auto;
+}
+
+@media(max-width:650px) {
+  .top-left {
+    width: 160px;
+    padding: 10px;
+  }
+
+  .top-right {
+    min-width: 130px;
+    padding: 10px;
+  }
+
+  .controls {
+    font-size: 9px;
+  }
+
+  .right-buttons {
+    bottom: 110px;
+  }
+}
